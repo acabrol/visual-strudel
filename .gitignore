@@ -24,6 +24,7 @@ cabal.project.local~
 .HTF/
 .ghc.environment.*
 node_modules/
+.venv/
 .DS_Store
 repl-parcel
 mytunes.ts
