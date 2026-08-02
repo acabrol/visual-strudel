@@ -35,6 +35,7 @@
     "@strudel/draw": "workspace:*",
     "@strudel/edo": "workspace:*",
     "@strudel/gamepad": "workspace:*",
+    "@strudel/gtr-cof": "workspace:*",
     "@strudel/hydra": "workspace:*",
     "@strudel/midi": "workspace:*",
     "@strudel/mini": "workspace:*",

@@ -7,6 +7,7 @@ import { useLogger } from '../useLogger';
 import { ConsoleTab } from './ConsoleTab';
 import ExportTab from './ExportTab';
 import { FilesTab } from './FilesTab';
+import { GtrCofTab } from './GtrCofTab';
 import { PatternsTab } from './PatternsTab';
 import { Reference } from './Reference';
 import { SettingsTab } from './SettingsTab';
@@ -233,6 +234,7 @@ const tabNames = {
   welcome: 'intro',
   patterns: 'patterns',
   sounds: 'sounds',
+  gtrCof: 'gtr-cof',
   reference: 'reference',
   export: 'export',
   console: 'console',
@@ -269,6 +271,8 @@ function PanelContent({ context, tab }) {
       return <ConsoleTab />;
     case tabNames.sounds:
       return <SoundsTab />;
+    case tabNames.gtrCof:
+      return <GtrCofTab context={context} />;
     case tabNames.reference:
       return <Reference />;
     case tabNames.export:
@@ -308,7 +312,7 @@ function Tabs({ className }) {
     >
       {Object.keys(tabNames).map((key) => {
         const val = tabNames[key];
-        return <PanelTab key={key} isSelected={tab === val && isPanelOpen} label={key} onClick={() => setTab(val)} />;
+        return <PanelTab key={key} isSelected={tab === val && isPanelOpen} label={key === 'gtrCof' ? val : key} onClick={() => setTab(val)} />;
       })}
     </div>
   );

@@ -1,0 +1,33 @@
+{
+  "name": "@strudel/gtr-cof",
+  "version": "0.0.0",
+  "description": "Guitar circle-of-fifths dashboard package for Strudel",
+  "main": "index.mjs",
+  "type": "module",
+  "publishConfig": {
+    "main": "dist/index.mjs"
+  },
+  "scripts": {
+    "build": "vite build",
+    "test": "node --test --experimental-strip-types test/**/*.test.ts",
+    "prepublishOnly": "pnpm build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/acabrol/gtr-cof-strudel.git"
+  },
+  "keywords": [
+    "guitar",
+    "music-theory",
+    "circle-of-fifths",
+    "strudel"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^6.0.11"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+

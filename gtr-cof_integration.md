@@ -291,3 +291,31 @@ Optional later:
 - `@strudel/gtr-cof` has no dependency on website internals.
 - Tests and build pass.
 
+## Current Integration Status
+
+Started on branch `gtr-cof_integration`.
+
+Done:
+
+- Added `packages/gtr-cof` as workspace package `@strudel/gtr-cof`.
+- Kept the package library-first with core, app, view-model, codec, and Strudel code-generation modules.
+- Removed the standalone DOM entrypoint from the integrated package copy.
+- Added `@strudel/gtr-cof` to `website/package.json`.
+- Added `website/src/repl/components/panel/GtrCofTab.jsx`.
+- Registered the `gtr-cof` panel tab in `website/src/repl/components/panel/Panel.jsx`.
+- Implemented generated-code preview, copy, replace/append mode, and `Push code` through `context.editorRef.current.setCode(...)`.
+- Added contextual usage and color help inside a collapsible block in the tab.
+
+Validated:
+
+- `npm test` in `packages/gtr-cof`: 38 tests passing.
+
+Still to validate after a complete workspace install:
+
+- `pnpm --filter @strudel/gtr-cof build`
+- visual-strudel website dev server startup
+- manual REPL workflow: open panel, use `gtr-cof`, push generated code, press `update`
+
+Blocked in this environment:
+
+- `pnpm --filter @strudel/gtr-cof build` triggered a workspace `pnpm install` and stalled during package linking. The command was interrupted before `astro`/`vite` executables were linked, so the integrated website dev server cannot be launched yet from the partial install.
