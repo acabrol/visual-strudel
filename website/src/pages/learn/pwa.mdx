@@ -3,9 +3,9 @@ title: Offline
 layout: ../../layouts/MainLayout.astro
 ---
 
-# Using Strudel Offline
+# Using Visual Strudel Offline
 
-You can use Strudel even without a network! When you first visit the [Strudel REPL](https://strudel.cc/),
+You can use Visual Strudel even without a network! When you first visit the [Visual Strudel REPL](/),
 your browser will download the whole web app including documentation.
 When the download is finished (&lt;1MB), you can visit the website even when offline,
 getting the downloaded website instead of the online one.
@@ -13,7 +13,7 @@ getting the downloaded website instead of the online one.
 When the site gets updated, your browser will download that update on the next online visit.
 When an update is available, the site will refresh after the download is finished.
 
-This works because Strudel is implemented as progessive web app (using [Vite PWA](https://vite-pwa-org.netlify.app/)).
+This works because Visual Strudel is implemented as a progressive web app (using [Vite PWA](https://vite-pwa-org.netlify.app/)).
 
 ## Samples
 
@@ -42,9 +42,9 @@ You can view all cached files in your browser.
 - view downloaded files under `Cache > Cache Storage`
 - view the latest updates in `Service Workers`
 
-## Strudel Standalone App
+## Visual Strudel Standalone App
 
-You can also install Strudel as a standalone app on most devices.
+You can also install Visual Strudel as a standalone app on most devices.
 A standalone app has its own desktop / homescreen icon and launches in a separate window,
 without the browser ui.
 
@@ -57,14 +57,14 @@ without the browser ui.
 
 With a chromium based browser:
 
-1. go to the [Strudel REPL](https://strudel.cc).
-2. on the right of the adress bar, click `install Strudel REPL`
-3. the REPL should now run as a standalone chromium app
+1. go to the [Visual Strudel REPL](/).
+2. click the `install` button in the REPL header, or use the browser address bar install action.
+3. the REPL should now run as a standalone Chromium app.
 
 Without a chromium based browser, you can use [nativefier](https://github.com/nativefier/nativefier) to generate a desktop app:
 
 1. make sure you have NodeJS installed
-2. run `npx nativefier strudel.cc`
+2. run `npx nativefier <your Visual Strudel URL>`
 
 <figure>
   ![Strudel on Linux](/pwa/strudel-linux.png)
@@ -73,13 +73,13 @@ Without a chromium based browser, you can use [nativefier](https://github.com/na
 
 ### iOS
 
-1. open to the [Strudel REPL](https://strudel.cc/) in safari
+1. open the [Visual Strudel REPL](/) in Safari
 2. press the share icon and tab `Add to homescreen`
-3. You should now have a strudel app icon that opens the repl in full screen
+3. You should now have a Visual Strudel app icon that opens the REPL in full screen
 
 ### Android
 
-1. open to the [Strudel REPL](https://strudel.cc/)
-2. Tab the install button at the bottom
+1. open the [Visual Strudel REPL](/)
+2. tap the install prompt or the `install` button in the REPL header
 
 Ok, what are [Patterns](/technical-manual/patterns) all about?

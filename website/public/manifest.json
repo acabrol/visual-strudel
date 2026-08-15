@@ -1,6 +1,7 @@
 {
-  "short_name": "Strudel REPL",
-  "name": "Strudel REPL - Tidal Patterns in JavaScript",
+  "short_name": "Visual Strudel",
+  "name": "Visual Strudel REPL",
+  "description": "Visual Strudel is a browser-based Strudel live coding environment with visual music tools.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -8,8 +9,12 @@
       "type": "image/x-icon"
     }
   ],
-  "start_url": ".",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "display_override": ["window-controls-overlay", "standalone", "browser"],
+  "theme_color": "#222222",
+  "background_color": "#222222",
+  "categories": ["music", "productivity", "education"]
 }

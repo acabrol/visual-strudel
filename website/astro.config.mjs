@@ -16,6 +16,7 @@ const site = process.env.SITE_URL || `https://strudel.cc/`; // root url without 
 const base = process.env.BASE_PATH || ''; // base path of the strudel site
 
 const baseNoTrailing = base.endsWith('/') ? base.slice(0, -1) : base;
+const appBasePath = baseNoTrailing ? `${baseNoTrailing}/` : '/';
 
 // this rehype plugin fixes relative links
 // it works by prepending the base + page path to anchor links
@@ -102,11 +103,18 @@ export default defineConfig({
       },
       manifest: {
         includeAssets: ['favicon.ico', 'icons/apple-icon-180.png'],
-        name: 'Strudel REPL',
-        short_name: 'Strudel',
+        id: appBasePath,
+        name: 'Visual Strudel REPL',
+        short_name: 'Visual Strudel',
         description:
-          'Strudel is a music live coding environment for the browser, porting the TidalCycles pattern language to JavaScript.',
+          'Visual Strudel is a browser-based Strudel live coding environment with visual music tools.',
+        start_url: appBasePath,
+        scope: appBasePath,
+        display: 'standalone',
+        display_override: ['window-controls-overlay', 'standalone', 'browser'],
         theme_color: '#222222',
+        background_color: '#222222',
+        categories: ['music', 'productivity', 'education'],
         icons: [
           {
             src: 'icons/manifest-icon-192.maskable.png',

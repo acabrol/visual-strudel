@@ -1,6 +1,7 @@
-import { Bars3Icon, PlayIcon, StopIcon, XMarkIcon } from '@heroicons/react/16/solid';
+import { Bars3Icon, ComputerDesktopIcon, PlayIcon, StopIcon, XMarkIcon } from '@heroicons/react/16/solid';
 import cx from '@src/cx.mjs';
 import { StrudelIcon } from '@src/repl/components/icons/StrudelIcon';
+import { useEffect, useState } from 'react';
 import { useSettings, setIsZen, setIsPanelOpened, setActiveFooter as setTab } from '../../../settings.mjs';
 import '../../Repl.css';
 import { useLogger } from '../useLogger';
@@ -155,6 +156,7 @@ function MainMenu({ context, isEmbedded = false, className }) {
           <span>share</span>
         </button>
       )}
+      {!isEmbedded && <InstallAppButton />}
       {!isEmbedded && (
         <a
           title="learn"
@@ -165,6 +167,54 @@ function MainMenu({ context, isEmbedded = false, className }) {
         </a>
       )}
     </div>
+  );
+}
+
+function InstallAppButton() {
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [isInstalled, setIsInstalled] = useState(false);
+
+  useEffect(() => {
+    const isStandalone =
+      window.matchMedia?.('(display-mode: standalone)').matches || window.navigator?.standalone === true;
+    if (isStandalone) {
+      setIsInstalled(true);
+    }
+
+    const handleBeforeInstallPrompt = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    const handleAppInstalled = () => {
+      setIsInstalled(true);
+      setInstallPrompt(null);
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  if (isInstalled || !installPrompt) {
+    return null;
+  }
+
+  return (
+    <button
+      title="install app"
+      className="cursor-pointer hover:opacity-50 flex items-center space-x-1 px-2"
+      onClick={async () => {
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        setInstallPrompt(null);
+      }}
+    >
+      <ComputerDesktopIcon className="w-5 h-5" />
+      <span>install</span>
+    </button>
   );
 }
 
