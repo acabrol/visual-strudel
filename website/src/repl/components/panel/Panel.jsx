@@ -10,6 +10,7 @@ import { FilesTab } from './FilesTab';
 import { GtrCofTab } from './GtrCofTab';
 import { PatternsTab } from './PatternsTab';
 import { Reference } from './Reference';
+import { RhythmCycleTab } from './RhythmCycleTab';
 import { SettingsTab } from './SettingsTab';
 import { SoundsTab } from './SoundsTab';
 import { WelcomeTab } from './WelcomeTab';
@@ -235,6 +236,7 @@ const tabNames = {
   patterns: 'patterns',
   sounds: 'sounds',
   gtrCof: 'gtr-cof',
+  rhythmCycle: 'rhythm-cycle',
   reference: 'reference',
   export: 'export',
   console: 'console',
@@ -273,6 +275,8 @@ function PanelContent({ context, tab }) {
       return <SoundsTab />;
     case tabNames.gtrCof:
       return <GtrCofTab context={context} />;
+    case tabNames.rhythmCycle:
+      return <RhythmCycleTab context={context} />;
     case tabNames.reference:
       return <Reference />;
     case tabNames.export:
@@ -312,7 +316,14 @@ function Tabs({ className }) {
     >
       {Object.keys(tabNames).map((key) => {
         const val = tabNames[key];
-        return <PanelTab key={key} isSelected={tab === val && isPanelOpen} label={key === 'gtrCof' ? val : key} onClick={() => setTab(val)} />;
+        return (
+          <PanelTab
+            key={key}
+            isSelected={tab === val && isPanelOpen}
+            label={key === 'gtrCof' ? 'gtr' : key === 'rhythmCycle' ? 'rythm' : key}
+            onClick={() => setTab(val)}
+          />
+        );
       })}
     </div>
   );
