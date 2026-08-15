@@ -37,6 +37,16 @@ You will need to abide by the terms of the [GNU Affero Public Licence v3](LICENS
 
 Licensing info for the default sound banks can be found over on the [dough-samples](https://github.com/felixroos/dough-samples/blob/main/README.md) repository.
 
+## Visual Integrations
+
+This fork includes three visual composition panels in the REPL side panel. Each panel keeps its domain logic in a workspace package under `packages/*`, renders a React tab in `website/src/repl/components/panel`, previews generated Strudel code, and can push that code into the main editor.
+
+- `gtr`: guitar circle-of-fifths and fretboard theory tools from [`gtr-cof`](https://github.com/mikehadlow/gtr-cof), via the Strudel-oriented rewrite [`gtr-cof-strudel`](https://github.com/acabrol/gtr-cof-strudel). Integrated package: [`@strudel/gtr-cof`](./packages/gtr-cof).
+- `rythm`: circular rhythm editor adapted from [`rhythm-circle`](https://gitlab.com/mathemusique/rhythm-circle). Integrated package: [`@strudel/rhythm-cycle`](./packages/rhythm-cycle).
+- `piano`: editable piano-roll composer based on [`vue-piano-roll-demo`](https://github.com/howardah/vue-piano-roll-demo) and the [`vue-piano-roll`](https://github.com/howardah/vue-piano-roll) component model. Integrated package: [`@strudel/piano-roll`](./packages/piano-roll).
+
+Implementation details, package boundaries, generated-code contracts, and validation commands are documented in [`INTEGRATIONS.md`](./INTEGRATIONS.md).
+
 ## Contributing
 
 There are many ways to contribute to this project! See [contribution guide](./CONTRIBUTING.md). You can find the full list of contributors [here](https://codeberg.org/uzu/strudel/activity/contributors).
