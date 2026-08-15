@@ -9,6 +9,7 @@ import ExportTab from './ExportTab';
 import { FilesTab } from './FilesTab';
 import { GtrCofTab } from './GtrCofTab';
 import { PatternsTab } from './PatternsTab';
+import { PianoRollTab } from './PianoRollTab';
 import { Reference } from './Reference';
 import { RhythmCycleTab } from './RhythmCycleTab';
 import { SettingsTab } from './SettingsTab';
@@ -237,6 +238,7 @@ const tabNames = {
   sounds: 'sounds',
   gtrCof: 'gtr-cof',
   rhythmCycle: 'rhythm-cycle',
+  piano: 'piano',
   reference: 'reference',
   export: 'export',
   console: 'console',
@@ -277,6 +279,8 @@ function PanelContent({ context, tab }) {
       return <GtrCofTab context={context} />;
     case tabNames.rhythmCycle:
       return <RhythmCycleTab context={context} />;
+    case tabNames.piano:
+      return <PianoRollTab context={context} />;
     case tabNames.reference:
       return <Reference />;
     case tabNames.export:

@@ -490,6 +490,12 @@ importers:
         specifier: ^6.0.11
         version: 6.0.11(@types/node@22.10.10)(jiti@2.4.2)(lightningcss@1.29.1)(terser@5.37.0)(yaml@2.7.0)
 
+  packages/piano-roll:
+    devDependencies:
+      vite:
+        specifier: ^6.0.11
+        version: 6.0.11(@types/node@22.10.10)(jiti@2.4.2)(lightningcss@1.29.1)(terser@5.37.0)(yaml@2.7.0)
+
   packages/reference:
     devDependencies:
       vite:
@@ -853,6 +859,9 @@ importers:
       '@strudel/osc':
         specifier: workspace:*
         version: link:../packages/osc
+      '@strudel/piano-roll':
+        specifier: workspace:*
+        version: link:../packages/piano-roll
       '@strudel/rhythm-cycle':
         specifier: workspace:*
         version: link:../packages/rhythm-cycle
