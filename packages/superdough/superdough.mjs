@@ -301,7 +301,7 @@ export async function initAudio(options = {}) {
       logger('[superdough] failed to set audio interface', 'warning');
     }
   }
-  if ((!audioCtx) instanceof OfflineAudioContext) {
+  if (!(audioCtx instanceof OfflineAudioContext) && audioCtx.state === 'suspended') {
     await audioCtx.resume();
   }
   if (disableWorklets) {
@@ -321,11 +321,13 @@ let audioReady;
 export async function initAudioOnFirstClick(options) {
   if (!audioReady) {
     audioReady = new Promise((resolve) => {
-      document.addEventListener('mousedown', async function listener() {
-        document.removeEventListener('mousedown', listener);
+      const events = ['pointerdown', 'mousedown', 'touchstart', 'keydown'];
+      async function listener() {
+        events.forEach((event) => document.removeEventListener(event, listener));
         await initAudio(options);
         resolve();
-      });
+      }
+      events.forEach((event) => document.addEventListener(event, listener, { once: true }));
     });
   }
   return audioReady;

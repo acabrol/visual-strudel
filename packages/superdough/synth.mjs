@@ -457,7 +457,7 @@ const PI2 = 2 * Math.PI;
 export function waveformN(partials, phases, type) {
   const isList = typeof partials === 'object';
   partials = isList ? partials : new Float32Array(partials).fill(1);
-  const len = partials.length;
+  const len = Math.max(1, partials.length ?? 0);
   const real = new Float32Array(len + 1);
   const imag = new Float32Array(len + 1);
   const ac = getAudioContext();
@@ -474,7 +474,7 @@ export function waveformN(partials, phases, type) {
     throw new Error(`unknown wave type ${type}`);
   }
 
-  for (let n = 0; n < len; n++) {
+  for (let n = 0; n < partials.length; n++) {
     const mag = partials[n];
     const [r, i] = terms[type](n + 1); // we skip n === 0 as this is dc offset
     const phase = phases?.[n] ?? 0;
